@@ -9,7 +9,7 @@ const start=app.indexOf('try{state=C.read(localStorage);');
 const end=app.indexOf('function showStorageError',start);
 app=app.slice(0,start)+`state=C.blank();blocked=true;\nlet cloudBusy=false,cloudConflict=false,cloudReady=false,cloudEmail='',cloudOwner=false,pendingSave=null;\n`+app.slice(end);
 const pstart=app.indexOf('function persist('),pend=app.indexOf('function item(',pstart);
-app=app.slice(0,pstart)+`function rpc(name,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args));}
+app=app.slice(0,pstart)+`function rpc(name,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(value=>{try{resolve(JSON.parse(value));}catch(e){reject(e);}}).withFailureHandler(reject)[name+'Wire'](...args.map(value=>JSON.stringify(value))));}
 function cloudLabel(text){$('#cloud-status').textContent=text;}
 async function refreshShared(){
  if(cloudBusy)return;if($('#modal').open){toast('입력 중인 내용을 보관하고 창을 닫은 뒤 최신 자료를 불러오세요.');return;}

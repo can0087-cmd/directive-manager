@@ -141,7 +141,7 @@ state=C.blank();blocked=true;
 let cloudBusy=false,cloudConflict=false,cloudReady=false,cloudEmail='',cloudOwner=false,pendingSave=null;
 function showStorageError(message){const el=$('#storage-error');el.hidden=false;el.textContent=message;}
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),4500);}
-function rpc(name,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args));}
+function rpc(name,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(value=>{try{resolve(JSON.parse(value));}catch(e){reject(e);}}).withFailureHandler(reject)[name+'Wire'](...args.map(value=>JSON.stringify(value))));}
 function cloudLabel(text){$('#cloud-status').textContent=text;}
 async function refreshShared(){
  if(cloudBusy)return;if($('#modal').open){toast('입력 중인 내용을 보관하고 창을 닫은 뒤 최신 자료를 불러오세요.');return;}

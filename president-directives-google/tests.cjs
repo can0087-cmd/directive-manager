@@ -43,5 +43,7 @@ test('수식 모양 입력은 문자열로 저장',()=>{const cell=ctx.cell_('=I
 test('저장소 손상 검출',()=>{const s=sheets.get('_앱저장소'),old=s.rows[1][0];s.rows[1][0]+='x';assert.throws(()=>ctx.loadState(),/손상/);s.rows[1][0]=old;});
 test('재설정 시 기존 자료 보존',()=>{flags.email=flags.effective='owner@example.com';const before=JSON.stringify(ctx.loadState().state);ctx.setup();assert.equal(JSON.stringify(ctx.loadState().state),before);});
 test('대용량 기록 분할 후 왕복',()=>{let s=ctx.loadState().state;for(let i=0;i<6;i++)s.items.push(C.create({title:'가상 '+i,content:'공개'.repeat(5000)},s.items));const r=ctx.saveState(request(s));assert.ok(sheets.get('_앱저장소').rows.length>2);assert.equal(ctx.loadState().state.items.length,r.state.items.length);});
+test('JSON 전송에서 빈 삭제일과 저장 메타데이터 보존',()=>{const s=JSON.parse(ctx.loadStateWire()).state;const r=JSON.parse(ctx.saveStateWire(JSON.stringify(request(s))));assert.equal(r.state.items[0].deletedAt,null);assert.equal(r.state.revision,s.revision+1);});
+test('JSON 전송 경로도 비허용 계정 차단',()=>{flags.email=flags.effective='other@example.com';assert.throws(()=>ctx.loadStateWire(),/허용 명단/);assert.throws(()=>ctx.saveStateWire('{}'),/허용 명단/);flags.email=flags.effective='owner@example.com';});
 test('실제 저장본에 클라이언트 스크립트 문법 오류 없음',()=>{new vm.Script(fs.readFileSync(__dirname+'/client.generated.js','utf8'));});
 console.log(tests+' tests passed (mocked Google services; live Google connection not verified)');

@@ -41,6 +41,14 @@ function loadState() {
   const who = identity_();
   return locked_(() => ({state:read_(book_()),email:who.email,isOwner:who.isOwner}));
 }
+function loadStateWire() {
+  return JSON.stringify(loadState());
+}
+function saveStateWire(raw) {
+  identity_();
+  if (typeof raw !== 'string' || raw.length > 5100000) throw new Error('저장 요청 크기 또는 형식을 확인하세요.');
+  return JSON.stringify(saveState(JSON.parse(raw)));
+}
 function verifyChange_(old, next, who) {
   // Ordinary saves cannot rewrite already-recorded history. Owners may explicitly restore backups.
   for (const before of old.items) {
