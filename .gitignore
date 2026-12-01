@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+.clasp.json
+.clasprc.json
+*.zip
+*.tar.gz
+outputs/
+tmp/
+qa/
+Settings.local.gs
+*백업*.json

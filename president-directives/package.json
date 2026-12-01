@@ -1,0 +1,1 @@
+{"name":"president-directives","version":"1.0.0","private":true,"description":"총장비서실 지시사항 관리 시스템","scripts":{"start":"node start-server.cjs","test":"node --test tests.cjs"}}

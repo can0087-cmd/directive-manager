@@ -1,0 +1,23 @@
+name: App checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check individual app
+        run: node president-directives/tests.cjs
+      - name: Generate Google app
+        run: node president-directives-google/build.cjs
+      - name: Check shared storage behavior
+        run: node president-directives-google/tests.cjs
+      - name: Check generated files are current
+        run: git diff --exit-code -- president-directives-google/Index.html president-directives-google/Core.gs president-directives-google/client.generated.js

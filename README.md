@@ -63,4 +63,3 @@ node president-directives-google/tests.cjs
 - 실제 Google 배포: 관리자 로그인·권한 승인·배포와 실사용 검증 필요
 
 Google 로그인 비밀번호, 인증코드, 접근 토큰, 실제 업무 백업을 GitHub에 올리지 마세요.
-

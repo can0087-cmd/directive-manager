@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="총장비서실의 지시사항, 진행상태, 완료예정일과 부서 전달문을 한 곳에서 관리합니다.">
+<meta name="theme-color" content="#102c38">
+<title>총장 지시사항 관리실</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script src="core.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+ <aside class="sidebar">
+  <a class="brand" href="#" aria-label="지시사항 목록으로"><span class="brand-mark">C</span><span>국립창원대학교<small>총장비서실 업무지원</small></span></a>
+  <div class="side-label">업무 공간</div>
+  <nav aria-label="주 메뉴"><button class="nav active" data-page="list"><span aria-hidden="true">▤</span>지시사항 목록</button><button class="nav" data-action="new"><span aria-hidden="true">＋</span>새 지시사항 등록</button><button class="nav" data-page="settings"><span aria-hidden="true">⚙</span>부서 설정 · 백업</button><button class="nav" data-page="trash"><span aria-hidden="true">▧</span>휴지통 <span id="trash-count" class="nav-count">0</span></button></nav>
+  <div class="side-bottom"><span class="storage-chip">이 브라우저에 저장</span><p>각자의 업무를 차분하게.<br>확인한 사실만 정확하게.</p><button class="text-on-dark" data-action="help">사용 안내</button><small>첫 버전 · 개인별 독립 관리</small></div>
+ </aside>
+ <main>
+  <header class="topbar"><span>총장비서실 <span class="slash">/</span> 지시사항 관리</span><div class="top-right"><span id="today"></span><span class="profile" aria-label="비서실">비</span></div></header>
+  <div id="storage-error" role="alert" hidden></div>
+  <section class="workspace" id="view"></section>
+  <footer>공개 가능한 지시사항만 입력하세요. <span>기기·브라우저 간 자동 동기화는 제공하지 않습니다.</span></footer>
+ </main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+</body>
+</html>
