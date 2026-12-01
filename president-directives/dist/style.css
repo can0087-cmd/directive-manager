@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .stat span,.badge,.row-status,th,.nav,.filters select,.checkbox,.field-control,input,select,textarea{font-size:14px}.badge.tiny{font-size:12px}.stat{padding-left:13px;padding-right:13px}.details .value{font-size:14px}
 @media(max-width:480px){.stats .stat span{font-size:14px}.stat{padding:12px 8px}.panel-head .checkbox{font-size:14px}.nav{font-size:14px}.details .value{font-size:14px}}
+
+.brand .school-emblem{width:44px;height:60px;object-fit:contain;background:white;border-radius:4px;padding:3px;flex-shrink:0}@media(max-width:850px){.brand .school-emblem{width:36px;height:50px}.brand small{display:block;font-size:11px}}
